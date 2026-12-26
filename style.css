@@ -406,5 +406,5 @@ body {
 
 canvas {
   pointer-events: none;
-  cursor: url('https://raw.githubusercontent.com/verifiedfinn/site-assets/main/cursors/cursor_normal.cur') 0 0, auto !important;
+  cursor: url('https://cdn.jsdelivr.net/gh/verifiedfinn/site-assets@main/cursors/cursor_normal.cur') 0 0, auto !important;
 }
