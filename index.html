@@ -14,10 +14,10 @@
     var isFirefox = navigator.userAgent.toLowerCase().indexOf("firefox") > -1;
     var ext = isFirefox ? "png" : "cur";
     window._tronCursors = {
-      default:    "url('" + BASE + "cursor_normal."  + ext + "') 0 0, auto",
-      pointer:    "url('" + BASE + "cursor_link."    + ext + "') 12 2, pointer",
-      text:       "url('" + BASE + "cursor_text."    + ext + "') 16 16, text",
-      notAllowed: "url('" + BASE + "cursor_unavail." + ext + "') 0 0, not-allowed"
+      default:    "url('" + BASE + "cursor_normal."  + ext + "') 0 0, url('" + BASE + "cursor_normal.png') 0 0, auto",
+      pointer:    "url('" + BASE + "cursor_wii."    + ext + "') 6 1, url('" + BASE + "cursor_wii.png') 6 1, pointer",
+      text:       "url('" + BASE + "cursor_text."    + ext + "') 16 16, url('" + BASE + "cursor_text.png') 16 16, text",
+      notAllowed: "url('" + BASE + "cursor_unavail." + ext + "') 0 0, url('" + BASE + "cursor_unavail.png') 0 0, not-allowed"
     };
     document.documentElement.style.cursor = window._tronCursors.default;
     // Force canvas cursor via injected style tag
