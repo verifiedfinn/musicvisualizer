@@ -10,7 +10,7 @@
 (function () {
   try {
     if ('ontouchstart' in window || navigator.maxTouchPoints > 0) return;
-    var BASE = "https://raw.githubusercontent.com/verifiedfinn/site-assets/main/cursors/";
+    var BASE = "https://cdn.jsdelivr.net/gh/verifiedfinn/site-assets@main/cursors/";
     var isFirefox = navigator.userAgent.toLowerCase().indexOf("firefox") > -1;
     var ext = isFirefox ? "png" : "cur";
     window._tronCursors = {
