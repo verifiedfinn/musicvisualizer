@@ -65,7 +65,7 @@ function setup() {
 if (titleEl) titleEl.style.display = 'none'; // hide initially
 }
 
-// Edit, 26 Dec 2026: a song streams from its address when it is clicked. Before, all nine (over 80 MB) were downloaded and unpacked before the page opened.
+// a song streams from its address when it is clicked. Before, all nine (over 80 MB) were downloaded and unpacked before the page opened.
 class Song {
   constructor(url) { this.audio = new Audio(); this.audio.crossOrigin = "anonymous"; this.audio.preload = "none"; this.audio.src = url; this.audio.onended = () => { isPlaying = false; updatePlayPauseIcon(); }; }
   wire() {                                                // into p5.sound, for the volume and the FFT
