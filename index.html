@@ -87,7 +87,7 @@
   function isMobileDevice() {
     return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   }
-  if (!isMobileDevice()) document.getElementById('loading-overlay').remove();   // edit, 26 Dec 2026: a computer has nothing to wait for (see Song in sketch.js)
+  if (!isMobileDevice()) document.getElementById('loading-overlay').remove();   // a computer has nothing to wait for (see Song in sketch.js)
   const script = document.createElement('script');
   script.src = isMobileDevice() ? 'sketch_mobile.js' : 'sketch.js';
   document.body.appendChild(script);
