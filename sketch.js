@@ -66,20 +66,27 @@ function setup() {
 if (titleEl) titleEl.style.display = 'none'; // hide initially
 }
 
+// Edit, 26 Dec 2026: a song streams from its address when it is clicked. Before, all nine (over 80 MB) were downloaded and unpacked before the page opened.
+class Song {
+  constructor(url) { this.audio = new Audio(); this.audio.crossOrigin = "anonymous"; this.audio.preload = "none"; this.audio.src = url; this.audio.onended = () => { isPlaying = false; updatePlayPauseIcon(); }; }
+  wire() {                                                // into p5.sound, for the volume and the FFT
+    if (this.output) return;
+    const ctx = getAudioContext(); this.output = ctx.createGain();
+    ctx.createMediaElementSource(this.audio).connect(this.output); this.output.connect(p5.soundOut.input);
+  }
+  play() { this.wire(); this.audio.play().catch(() => {}); }
+  pause() { this.audio.pause(); }
+  stop() { this.audio.pause(); this.audio.currentTime = 0; }
+  jump(time) { this.audio.currentTime = time; }
+  setVolume(v) { this.wire(); this.output.gain.value = v; }
+  isPlaying() { return !this.audio.paused && !this.audio.ended; }
+  duration() { return this.audio.duration; }
+  currentTime() { return this.audio.currentTime; }
+}
+
 function loadSongs() {
   songsData = Array.isArray(songsData) ? songsData : Object.values(songsData);
-  let loaded = 0;
-
-  songsData.forEach((song, i) => {
-    let s = loadSound(song.audio, () => {
-      loaded++;
-      document.getElementById('loading-bar').style.width = `${(loaded / songsData.length) * 100}%`;
-      if (loaded === songsData.length) {
-        document.getElementById('loading-overlay').classList.add('hidden');
-      }
-    });
-    soundFiles.push(s);
-  });
+  soundFiles = songsData.map(song => new Song(song.audio));
 }
 
 function createSongButtons() {
@@ -109,9 +116,7 @@ function scrollThumbnails(dir) {
 
 function stopAllSongs() {
   for (let i = 0; i < soundFiles.length; i++) {
-    if (soundFiles[i].isPlaying() || soundFiles[i].isPaused()) {
-      soundFiles[i].stop();
-    }
+    if (soundFiles[i].currentTime() > 0 || soundFiles[i].isPlaying()) soundFiles[i].stop();
   }
 }
 
@@ -137,12 +142,11 @@ function playSong(i) {
   paletteLerpAmt = 0;
   colorPalette = { ...currentPalette };
 
-  fft.setInput(soundFiles[i]);
   soundFiles[i].setVolume(muted ? 0 : parseFloat(volumeSlider.value));
+  fft.setInput(soundFiles[i]);
   soundFiles[i].play();
   isPlaying = true;
   started = true;
-  manualSeekTime = null;
   updatePlayPauseIcon();
 }
 
@@ -178,52 +182,18 @@ function setupControls() {
         current.pause();
         isPlaying = false;
       } else {
-        current.play(0, 1, muted ? 0 : parseFloat(volumeSlider.value), manualSeekTime || current.currentTime());
-        fft.setInput(soundFiles[currentSongIndex]);
+        current.play();
         isPlaying = true;
-        manualSeekTime = null;
       }
       updatePlayPauseIcon();
     }
   };
 
-scrubber.addEventListener('input', (e) => {
-  if (currentSongIndex < 0) return;
-
-  const current = soundFiles[currentSongIndex];
-  const dur = current.duration();
-  if (!dur || isNaN(dur)) return;
-
-  const clampedRatio = Math.min(e.target.value, 0.995);
-  const newTime = clampedRatio * dur;
-
-  const wasPlaying = current.isPlaying();
-
-  if (current.buffer && current.buffer.duration > 0) {
-    try {
-      current.jump(newTime);
-
-      // Fix: If it was playing, pause+play again to force currentTime() update
-      if (wasPlaying) {
-        setTimeout(() => {
-          current.pause();
-          current.play();
-          fft.setInput(current); // ensure visuals continue
-        }, 30); // small delay to allow jump to complete
-      }
-
-      // Optional immediate feedback in UI
-      setTimeout(() => {
-        const time = current.currentTime();
-        scrubber.value = time / dur;
-        timeDisplay.innerHTML = `${formatTime(time)} / ${formatTime(dur)}`;
-      }, 100);
-
-    } catch (err) {
-      console.warn('Jump failed:', err);
-    }
-  }
-});
+  scrubber.addEventListener('input', (e) => {
+    if (currentSongIndex < 0) return;
+    const current = soundFiles[currentSongIndex], dur = current.duration();
+    if (dur) current.jump(Math.min(e.target.value, 0.995) * dur);
+  });
 
   volumeSlider.addEventListener('input', () => {
     if (currentSongIndex >= 0) {
@@ -297,7 +267,7 @@ let duration = current.duration();
 if (!isNaN(curTime) && !isNaN(duration) && duration > 0) {
   scrubber.value = curTime / duration;
   timeDisplay.innerHTML = `${formatTime(curTime)} / ${formatTime(duration)}`;
-}
+} else timeDisplay.innerHTML = "Loading…";
 
   let spectrum = fft.analyze();
   let bass = fft.getEnergy("bass");
