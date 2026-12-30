@@ -1,7 +1,7 @@
 [
   {
     "title": "Auburn Rain",
-    "audio": "https://static.wixstatic.com/mp3/b00180_bfe1299caf5049fea2e79379b729d7b0.mp3",
+    "audio": "songs/auburn-rain.mp3",
     "thumbnail": "thumbs/a2a8bc7a.webp",
     "base": [255, 0, 0],
     "accent": [255, 215, 0],
@@ -10,7 +10,7 @@
   },
   {
     "title": "Freshman Loop of Dreams",
-    "audio": "https://static.wixstatic.com/mp3/b00180_1fab02dad0e34ab088302e71ada18183.mp3",
+    "audio": "songs/freshman-loop-of-dreams.mp3",
     "thumbnail": "thumbs/818c0670.webp",
     "base": [5, 10, 40],
     "accent": [100, 180, 250],
@@ -19,7 +19,7 @@
   },
     {
     "title": "REDX-Stay",
-    "audio": "https://static.wixstatic.com/mp3/b00180_0ef4319a734341f0918e920ec8cb6b70.mp3",
+    "audio": "songs/redx-stay.mp3",
     "thumbnail": "thumbs/4c54bb7a.webp",
   "base": [10, 10, 10],         
   "accent": [150, 0, 0],        
@@ -28,7 +28,7 @@
   },
   {
     "title": "UVIC Psychology Podcast",
-    "audio": "https://static.wixstatic.com/mp3/b00180_6cc0ff4957434d21b68d8f2a10aac9c5.mp3",
+    "audio": "songs/uvic-psychology-podcast.mp3",
     "thumbnail": "thumbs/b2fc54e4.webp",
     "base": [20, 70, 50],
     "accent": [100, 255, 140],
@@ -37,7 +37,7 @@
   },
   {
     "title": "Full Improv",
-    "audio": "https://static.wixstatic.com/mp3/b00180_603d6a888923491c9e8ff98c42b2b2da.mp3",
+    "audio": "songs/full-improv.mp3",
     "thumbnail": "thumbs/dbd6d0ab.webp",
     "base": [30, 5, 10],
     "accent": [255, 80, 60],
@@ -46,7 +46,7 @@
   },
   {
     "title": "Trinity Audio Sprint Horror",
-    "audio": "https://static.wixstatic.com/mp3/b00180_0f28c601f89b495fa128d9e7b43e5903.mp3",
+    "audio": "songs/trinity-audio-sprint-horror.mp3",
     "thumbnail": "thumbs/c6a793a6.webp",
     "base": [20, 0, 60],
     "accent": [140, 0, 200],
@@ -55,7 +55,7 @@
   },
   {
     "title": "Fiddling Mix",
-    "audio": "https://static.wixstatic.com/mp3/b00180_58055951870d46e2b5e2b6e65ebc3e2e.mp3",
+    "audio": "songs/fiddling-mix.mp3",
     "thumbnail": "thumbs/38c83a7b.webp",
     "base": [60, 20, 40],
     "accent": [240, 80, 200],
@@ -64,7 +64,7 @@
   },
   {
     "title": "Love song draft",
-    "audio": "https://static.wixstatic.com/mp3/b00180_93ec15544b934640be4ccd4221d3a987.mp3",
+    "audio": "songs/love-song-draft.mp3",
     "thumbnail": "thumbs/f08ed859.webp",
     "base": [40, 10, 30],
     "accent": [255, 90, 160],
@@ -73,7 +73,7 @@
   },
   {
     "title": "HS 2015 Red Badge",
-    "audio": "https://static.wixstatic.com/mp3/b00180_63ab2ae285eb4162a6b9084323a22674.m4a",
+    "audio": "songs/hs-2015-red-badge.m4a",
     "thumbnail": "thumbs/01155fb4.webp",
     "base": [30, 0, 0],
     "accent": [255, 60, 60],
