@@ -18,7 +18,12 @@ let scrubber, replayBtn, playPauseBtn, timeDisplay, volumeSlider, muteBtn;
 let isPlaying = false;
 let muted = false;
 
+// tells the page this is shown in how far it is (0 to 1), and when there is something to see
+function tell(type, done) { if (window.parent !== window) parent.postMessage({ type, done }, "*"); }
+let picturesLeft = 1, shown = false;
+
 function preload() {
+  tell('mv-progress', 0.3);
   songsData = loadJSON('songs.json');
 }
 
@@ -39,10 +44,7 @@ function setup() {
 
   angleMode(RADIANS);
   colorMode(RGB, 255);
-  bufferGraphics = createGraphics(width, height);
-  bufferGraphics.angleMode(RADIANS);
-  bufferGraphics.colorMode(RGB, 255);
-  bufferGraphics.noStroke();
+  makeBuffer();
 
   fft = new p5.FFT(0.9, 256);
   setupControls();
@@ -63,6 +65,15 @@ function setup() {
 
   const titleEl = document.getElementById("song-title");
 if (titleEl) titleEl.style.display = 'none'; // hide initially
+}
+
+// starts black: a clear one let the tint behind it through, and the whole box lit up for a second
+function makeBuffer() {
+  bufferGraphics = createGraphics(width, height);
+  bufferGraphics.angleMode(RADIANS);
+  bufferGraphics.colorMode(RGB, 255);
+  bufferGraphics.noStroke();
+  bufferGraphics.background(0);
 }
 
 // a song streams from its address when it is clicked. Before, all nine (over 80 MB) were downloaded and unpacked before the page opened.
@@ -90,9 +101,11 @@ function loadSongs() {
 
 function createSongButtons() {
   const container = select('#thumbnailContainer');
+  picturesLeft = songsData.length;
   songsData.forEach((song, i) => {
     let wrapper = createDiv().addClass('thumbnail-container');
     let img = createImg(song.thumbnail, song.title).addClass('thumbnail');
+    img.elt.onload = img.elt.onerror = () => { picturesLeft--; tell('mv-progress', 1 - 0.5 * picturesLeft / songsData.length); };
     img.mousePressed(() => playSong(i));
     let label = createP(song.title).addClass('thumbnail-title');
     wrapper.child(img);
@@ -206,6 +219,11 @@ function updatePlayPauseIcon() {
 }
 
 function draw() {
+  if (!width || !height) {   // opened from the browser's memory it starts before its frame has a size; drawing then stopped it for good
+    if (innerWidth && innerHeight) windowResized();
+    return;
+  }
+  if (!shown && !picturesLeft) { shown = true; requestAnimationFrame(() => tell('mv-ready', 1)); }
   background(0);
   t += 0.01;
 
@@ -367,11 +385,9 @@ function formatTime(seconds) {
 }
 
 function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
-  bufferGraphics = createGraphics(width, height);
-  bufferGraphics.angleMode(RADIANS);
-  bufferGraphics.colorMode(RGB, 255);
-  bufferGraphics.noStroke();
+  resizeCanvas(innerWidth, innerHeight, true);   // true: not drawn before the buffer below has the new size
+  bufferGraphics.remove();
+  makeBuffer();
 }
 
 function updateSongTitle(i) {
